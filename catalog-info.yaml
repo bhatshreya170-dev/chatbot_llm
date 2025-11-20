@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: pdf-rag
+  description: A RAG agent for PDFs.
+  annotations:
+    github.com/project-slug: mumagent7-spec/PDF_rag
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:guest

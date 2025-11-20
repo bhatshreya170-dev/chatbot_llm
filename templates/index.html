@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Q&A</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f0f8ff; /* Light blue background */
+            color: #1e3a8a; /* Deep blue text */
+        }
+        h1 {
+            text-align: center;
+            color: #1e40af; /* Bold heading color */
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        input, button {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #3b82f6; /* Blue border */
+        }
+        button {
+            background-color: #2563eb; /* Blue button */
+            color: #e0f2fe; /* Light blue text */
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+        button:disabled {
+            background-color: #93c5fd; /* Disabled blue tone */
+            cursor: not-allowed;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e0f2fe; /* Very light blue */
+            border-left: 4px solid #1e3a8a; /* Strong blue highlight */
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>Type your query</h1>
+    <form id="qa-form">
+        <label for="file">Upload PDF or text document</label>
+        <input type="file" id="file" name="file" accept=".pdf,.txt" required>
+        
+        <label for="question">Ask your question:</label>
+        <input type="text" id="question" name="question" placeholder=" " required>
+        
+        <button type="submit" id="submit-btn">Search</button>
+    </form>
+
+    <div id="result" style="display:none;"></div>
+
+    <script>
+        document.getElementById('qa-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const resultDiv = document.getElementById('result');
+            const submitBtn = document.getElementById('submit-btn');
+
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'SEARCHING...';
+            submitBtn.disabled = true;
+
+            const response = await fetch('/ask', { method: 'POST', body: formData });
+            const data = await response.json();
+
+            resultDiv.textContent = data.answer || data.error;
+            submitBtn.disabled = false;
+        });
+    </script>
+</body>
+</html>
